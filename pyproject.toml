@@ -2,7 +2,7 @@
 name = "software-use-site"
 version = "0.1.0"
 description = "Build the public catalog of software use in replication code"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "anybadge>=1.16,<2",
     "markdown>=3.11.4",
