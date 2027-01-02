@@ -9,7 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  test:
+    strategy:
+      matrix:
+        python: ['3.14', '3.15']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -18,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: ${{ matrix.python }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.1'
@@ -26,8 +29,17 @@ jobs:
       - run: uv run --locked playwright install --with-deps --only-shell chromium
       - run: make ci
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: matrix.python == '3.14'
         with:
           path: build/site
+
+  # Branch protection requires a single check named build.
+  build:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success
 
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -61,7 +73,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.14'
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.1'

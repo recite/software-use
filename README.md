@@ -33,7 +33,7 @@ To refresh the site, copy `usage_by_package.csv`, `summary.json`, and `package_d
 
 ## Build and publish
 
-With Python 3.13 and uv installed, run `make preview` and open `http://127.0.0.1:8000/`. Run `make ci-docker` to build the site and run the catalog checks, browser test, lint, and dependency audit in Docker. The browser test searches under a project subpath, follows a package link, and checks the Markdown embed and the SVG it serves.
+With Python 3.14 or 3.15 and uv installed, run `make preview` and open `http://127.0.0.1:8000/`. Run `make ci-docker` to build the site and run the catalog checks, browser test, lint, and dependency audit in Docker. The browser test searches under a project subpath, follows a package link, and checks the Markdown embed and the SVG it serves.
 
 GitHub Actions tests pull requests. After a merge to `main`, the workflow publishes the tested `build/site/` directory to GitHub Pages. It includes the search, package pages, badges, and this guide. To roll back, revert the change on `main` and let the workflow republish. [Build and deployment workflow](https://github.com/recite/software-use/blob/main/.github/workflows/pages.yml)
 
